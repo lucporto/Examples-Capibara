@@ -1,10 +1,12 @@
 using Serialization
-using CAPIBARA
+using Capibara
 using Ket
 using MosekTools
+using LinearAlgebra
 
-ρ = deserialize("random_states.dat")
-is_ent = deserialize("entanglement/is_ent.dat")
+volumes_dir = joinpath(@__DIR__, "..", "..", "..", "..", "..")
+ρ = deserialize(joinpath(volumes_dir, "random_states.dat"))
+is_ent = deserialize(joinpath(volumes_dir, "entanglement", "is_ent.dat"))
 upper_visibility = ones(length(ρ))
 M = measurements_polyhedronisme(136)
 pol = polytope_spherical_covering(272)
@@ -15,4 +17,4 @@ for i ∈ eachindex(ρ)
         println("State $i has steering visibility ≤ $(upper_visibility[i])\n")
     end
 end
-serialize("steering/data/upper_lp_polyh136_pol272sc.dat", upper_visibility)
+serialize(joinpath(@__DIR__, "upper_lp_polyh136_pol272sc.dat"), upper_visibility)
