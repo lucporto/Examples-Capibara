@@ -16,11 +16,10 @@ s = shrinking_factor(M)
 tol = 1e-6
 for i ∈ eachindex(ρ)
     if is_ent[i] && (lower_visibility[i] ≤ 1 + tol) && (upper_visibility[i] ≥ 1 - tol)
-        println("Refining bounds for state $i...")
+        println("Improving bounds for state $i...")
         new_lower = visibility_steering_finite(ρ[i], 3, M;
             noise = kron(I(2) / 2, partial_trace(ρ[i], 1, [2, 2])),
             solver = Mosek.Optimizer)
-        # Rescale this grid's lower bound before combining results from different grids.
         new_upper = new_lower / s
         lower_visibility[i] = max(lower_visibility[i], new_lower)
         upper_visibility[i] = min(upper_visibility[i], new_upper)
