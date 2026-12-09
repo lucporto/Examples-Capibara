@@ -18,7 +18,6 @@ tol = 1e-6
 for i ∈ eachindex(ρ, is_ent, lower_visibility, upper_visibility)
     if is_ent[i] && lower_visibility[i] ≤ 1 + tol && upper_visibility[i] ≥ 1 - tol
         println("Improving lower bound for state $i...")
-        noise = kron(I(2) / 2, partial_trace(ρ[i], 1, [2, 2]))
         new_lower1 = visibility_nonlocality_lp(ρ[i], M_small, M_large; noise = kron(I(2) / 2, partial_trace(ρ[i], 1, [2, 2])),time_limit = 120, solver=Mosek.Optimizer)
         new_lower2 = visibility_nonlocality_lp(ρ[i], M_large, M_small; noise = kron(I(2) / 2, partial_trace(ρ[i], 1, [2, 2])),time_limit = 120, solver=Mosek.Optimizer)
         new_lower = max(new_lower1, new_lower2)
