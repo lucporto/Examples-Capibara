@@ -27,4 +27,4 @@ for i ∈ eachindex(ρ)
         println("State $i has LHV visibility ≥ $(lower_visibility[i])\n")
     end
 end
-serialize(joinpath(@__DIR__, "lower_lp_deltahedron10_polyh136.dat"), lower_visibility)
+serialize(joinpath(@__DIR__, "lower_lp_trihexagon10_polyh136.dat"), lower_visibility)
