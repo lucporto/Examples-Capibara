@@ -1,4 +1,4 @@
-### Code to accompany: *[Capibara.jl: A user-friendly Julia package for two-qubit steering and Bell nonlocality](http://arxiv.org/abs/2506.03045)*
+### Code to accompany: *[Capibara.jl: A user-friendly Julia package for two-qubit steering and Bell nonlocality](https://arxiv.org/abs/2612.28059)*
 #### Lucas Porto, Sébastien Designolle and Marco Túlio Quintino
 
 This repository contains the code use to produce most of the examples discussed in the article. The package we implemented can be found in [Capibara.jl](https://github.com/lucporto/Capibara.jl).
